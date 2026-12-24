@@ -12,13 +12,13 @@ const notes = [
   'Sending you a little warmth across the miles. You are remembered, today and always.',
 ]
 const styles = [{id:'evergreen',name:'Evergreen'},{id:'midnight',name:'Midnight'},{id:'candlelight',name:'Candlelight'}]
-const encode = (v: CardData) => { const bytes = new TextEncoder().encode(JSON.stringify(v)); let binary = ''; bytes.forEach(b => binary += String.fromCharCode(b)); return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'') }
+const encode = (v: CardData) => { const bytes = new TextEncoder().encode(JSON.stringify(v)); let binary = ''; bytes.forEach(b => binary += String.fromCharCode(b)); return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') }
 const decode = (v: string): CardData | null => { try { const raw = atob(v.replace(/-/g,'+').replace(/_/g,'/') + '='.repeat((4-v.length%4)%4)); const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0)))) as CardData; return data.from && data.to && data.message ? data : null } catch { return null } }
 const nextDate = () => { const now = new Date(); const xmas = new Date(now.getFullYear(),11,25); const newYear = new Date(now.getFullYear()+1,0,1); return now < xmas ? {name:'Christmas',date:xmas} : now < newYear ? {name:'New Year',date:newYear} : {name:'Christmas',date:new Date(now.getFullYear()+1,11,25)} }
 const countdown = (date: Date) => { const n = Math.max(0,date.getTime()-Date.now()); return [Math.floor(n/86400000),Math.floor(n/3600000)%24,Math.floor(n/60000)%60,Math.floor(n/1000)%60] }
 export default function App() {
   const [occasion,setOccasion] = useState<Occasion>(new Date().getMonth()===11 && new Date().getDate()<26?'Christmas':'New Year')
-  const [tick,setTick] = useState(0)
+  const [,setTick] = useState(0)
   const [note,setNote] = useState(0)
   const [menu,setMenu] = useState(false)
   const [notice,setNotice] = useState('')
